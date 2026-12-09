@@ -41,7 +41,7 @@
     }
 
     nav {
-      height: 82px;
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -58,7 +58,7 @@
 
     .nav-links {
       display: flex;
-      gap: 30px;
+      gap: 25px;
       color: var(--muted);
       font-size: 14px;
     }
@@ -160,6 +160,7 @@
       border-radius: 9px;
       font-size: 14px;
       font-weight: 600;
+      display: inline-block;
     }
 
     .secondary-btn:hover { background: #ffffff12; }
@@ -235,6 +236,61 @@
       line-height: 1.8;
     }
 
+    /* Dashboard Preview Gallery */
+
+    .preview-section {
+      background: linear-gradient(180deg, #080d19, #0c1424);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .preview-card {
+      background: linear-gradient(145deg, #121e32, #0d1524);
+      border: 1px solid #ffffff15;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .preview-card:hover {
+      transform: translateY(-7px);
+      border-color: #648cff90;
+      box-shadow: 0 15px 40px #00000040;
+    }
+
+    .preview-card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #080d19;
+      transition: .3s ease;
+    }
+
+    .preview-card:hover img {
+      transform: scale(1.025);
+    }
+
+    .preview-caption {
+      padding: 17px;
+    }
+
+    .preview-caption h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .preview-caption p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
     .model-box {
       background: linear-gradient(120deg, #121e35, #111a2b);
       border: 1px solid #648cff35;
@@ -300,9 +356,16 @@
       flex-wrap: wrap;
     }
 
+    @media(max-width: 900px) {
+      .preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media(max-width: 750px) {
       .nav-links { display: none; }
       .features { grid-template-columns: 1fr; }
+      .preview-grid { grid-template-columns: 1fr; }
       .hero { min-height: 580px; }
       .model-box { padding: 28px; }
       h1 { letter-spacing: -1.5px; }
@@ -314,11 +377,14 @@
 
   <nav class="container">
     <a href="#" class="logo">Student<span>Success</span>.</a>
+
     <div class="nav-links">
       <a href="#features">Features</a>
+      <a href="#preview">Preview</a>
       <a href="#technology">Technology</a>
       <a href="#about">About</a>
     </div>
+
     <a class="nav-button" href="https://student-success-predictor-gxlcgljf6hdqohfhj3mnhg.streamlit.app/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
   </nav>
 
@@ -388,6 +454,94 @@
           <h3>Smart Recommendations</h3>
           <p>Explore suggestions based on the prediction to encourage academic improvement.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Preview Section -->
+
+  <section id="preview" class="preview-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>Inside the Dashboard</h2>
+        <p>Take a closer look at the Student Success Predictor platform and its features.</p>
+      </div>
+
+      <div class="preview-grid">
+
+        <div class="preview-card">
+          <img src="images/dashboard-01.png" alt="Student Success Predictor dashboard overview" loading="lazy">
+          <div class="preview-caption">
+            <h3>Dashboard Overview</h3>
+            <p>A quick look at the student performance dashboard.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img src="images/dashboard-02.png" alt="Student performance analytics" loading="lazy">
+          <div class="preview-caption">
+            <h3>Student Analytics</h3>
+            <p>Explore student data through interactive visualizations.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img src="images/dashboard-03.png" alt="Student performance charts" loading="lazy">
+          <div class="preview-caption">
+            <h3>Performance Insights</h3>
+            <p>Discover patterns in academic performance.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img src="images/dashboard-04.png" alt="Machine learning feature importance chart" loading="lazy">
+          <div class="preview-caption">
+            <h3>Feature Importance</h3>
+            <p>Understand the features influencing model predictions.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img src="images/dashboard-05.png" alt="Student prediction interface" loading="lazy">
+          <div class="preview-caption">
+            <h3>Prediction Interface</h3>
+            <p>Enter student information to generate a prediction.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img src="images/dashboard-06.png" alt="Student success prediction results" loading="lazy">
+          <div class="preview-caption">
+            <h3>Prediction Results</h3>
+            <p>View estimated academic outcomes and probabilities.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img src="images/dashboard-07.png" alt="Student risk analysis" loading="lazy">
+          <div class="preview-caption">
+            <h3>Risk Analysis</h3>
+            <p>Explore performance risk indicators and insights.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img src="images/dashboard-08.png" alt="Student recommendations" loading="lazy">
+          <div class="preview-caption">
+            <h3>Smart Recommendations</h3>
+            <p>Explore suggestions that support student improvement.</p>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img src="images/dashboard-09.png" alt="Student success predictor additional dashboard view" loading="lazy">
+          <div class="preview-caption">
+            <h3>More Dashboard Insights</h3>
+            <p>Explore additional views from the application.</p>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
