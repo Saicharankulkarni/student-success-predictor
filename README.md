@@ -1,1 +1,1 @@
-pip install -r Student-Success-Predictor/requirements.txt
+pip install -r requirements.txt
