@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>Student Success Predictor | AI-Powered Insights</title>
+  <meta name="description" content="An AI-powered student performance prediction platform using Machine Learning.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #080d19;
+      --card: #111a2b;
+      --blue: #648cff;
+      --cyan: #39d5e8;
+      --text: #f5f7ff;
+      --muted: #9aa8c0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .logo span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .nav-button, .primary-btn {
+      background: linear-gradient(110deg, #648cff, #4274ed);
+      color: white;
+      padding: 12px 21px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-block;
+      transition: .25s;
+    }
+
+    .nav-button:hover, .primary-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px #648cff55;
+    }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: #456fff20;
+      filter: blur(110px);
+      border-radius: 50%;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid #648cff55;
+      border-radius: 30px;
+      color: #a9bcff;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+      background: #648cff12;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      background: linear-gradient(100deg, #7b9dff, #39d5e8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .secondary-btn {
+      padding: 12px 21px;
+      border: 1px solid #ffffff30;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .secondary-btn:hover { background: #ffffff12; }
+
+    .status {
+      margin-top: 35px;
+      color: #78e6b0;
+      font-size: 13px;
+    }
+
+    .status::before {
+      content: "●";
+      margin-right: 8px;
+    }
+
+    section { padding: 85px 0; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(29px, 4vw, 42px);
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: linear-gradient(145deg, #121e32, #0d1524);
+      border: 1px solid #ffffff12;
+      padding: 30px;
+      border-radius: 16px;
+      transition: .3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      border-color: #648cff80;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #648cff20;
+      border-radius: 12px;
+      font-size: 23px;
+      margin-bottom: 22px;
+    }
+
+    .feature-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 12px;
+      font-size: 19px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .model-box {
+      background: linear-gradient(120deg, #121e35, #111a2b);
+      border: 1px solid #648cff35;
+      padding: 45px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .model-box h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .model-box p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 580px;
+    }
+
+    .model-label {
+      border: 1px solid #39d5e855;
+      background: #39d5e812;
+      color: #65e5f0;
+      border-radius: 10px;
+      padding: 17px 22px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .cta {
+      text-align: center;
+      background: radial-gradient(ellipse at center, #1c347055, transparent 70%);
+    }
+
+    .cta h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 5vw, 48px);
+      margin-bottom: 17px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    footer {
+      border-top: 1px solid #ffffff12;
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width: 750px) {
+      .nav-links { display: none; }
+      .features { grid-template-columns: 1fr; }
+      .hero { min-height: 580px; }
+      .model-box { padding: 28px; }
+      h1 { letter-spacing: -1.5px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="container">
+    <a href="#" class="logo">Student<span>Success</span>.</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#technology">Technology</a>
+      <a href="#about">About</a>
+    </div>
+    <a class="nav-button" href="https://student-success-predictor-gxlcgljf6hdqohfhj3mnhg.streamlit.app/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+  </nav>
+
+  <header class="hero container">
+    <div class="hero-content">
+      <div class="tag">✦ MACHINE LEARNING PROJECT</div>
+
+      <h1>Predict Potential.<br><span>Empower Success.</span></h1>
+
+      <p>
+        Discover the power of Machine Learning in education.
+        Student Success Predictor analyzes student information
+        and estimates academic outcomes to support smarter decisions.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-btn" href="https://student-success-predictor-gxlcgljf6hdqohfhj3mnhg.streamlit.app/" target="_blank" rel="noopener noreferrer">
+          Launch Prediction Dashboard ↗
+        </a>
+        <a class="secondary-btn" href="#features">Explore Features ↓</a>
+      </div>
+
+      <div class="status">Live application available</div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Intelligence Meets Education</h2>
+        <p>Explore the tools that power our student performance prediction platform.</p>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>AI-Powered Prediction</h3>
+          <p>Uses a trained Random Forest classification model to estimate student academic outcomes.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Interactive Analytics</h3>
+          <p>Explore student performance patterns through interactive charts and visual insights.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Risk Insights</h3>
+          <p>View estimated pass and fail probabilities along with performance risk indicators.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Feature Importance</h3>
+          <p>Understand which input features contribute most to the trained model's predictions.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Results</h3>
+          <p>Enter student details and receive a prediction directly through the dashboard.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💡</div>
+          <h3>Smart Recommendations</h3>
+          <p>Explore suggestions based on the prediction to encourage academic improvement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="technology">
+    <div class="container">
+      <div class="model-box">
+        <div>
+          <h2>Built with Machine Learning</h2>
+          <p>
+            The project uses Python and a Random Forest Classifier,
+            supported by data processing, model evaluation and
+            interactive visualization tools.
+          </p>
+        </div>
+        <div class="model-label">Random Forest Classifier</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container cta">
+      <h2>Ready to Explore?</h2>
+      <p>
+        Experience the Student Success Predictor and explore
+        how machine learning can support data-driven academic insights.
+      </p>
+      <a class="primary-btn" href="https://student-success-predictor-gxlcgljf6hdqohfhj3mnhg.streamlit.app/" target="_blank" rel="noopener noreferrer">
+        Open Live Dashboard ↗
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-content">
+      <span>© 2026 Student Success Predictor</span>
+      <span>Designed & Developed by Sai Charan</span>
+    </div>
+  </footer>
+
+</body>
+</html>
